@@ -1,0 +1,116 @@
+body {
+  background-color: #0f172a; /* Deep dark background */
+  font-family: 'Inter', sans-serif;
+  padding: 50px;
+  color: #f8fafc;
+}
+
+.form-wrapper {
+  max-width: 900px;
+  margin: 30px auto;
+
+}
+
+.form-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.product-card {
+  background-color: #1e293b; /* Card color */
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-row {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.form-row label {
+  width: 140px;
+  color: #38bdf8; /* Sky blue label color */
+  font-weight: 500;
+  padding-top: 10px;
+}
+
+.input-container {
+  flex: 1;
+}
+
+.input-field {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: #6366f1;
+}
+
+/* Validation Styling */
+.input-field.invalid {
+  border-color: #ef4444; /* Error red */
+}
+
+.error-text {
+  color: #ef4444;
+  font-size: 13px;
+  display: block;
+  margin-top: 8px;
+}
+
+/* Button Grouping */
+.button-group {
+  padding-left: 140px; /* Aligns with input starts */
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-save {
+  background-color: #4f46e5; /* Purple/Indigo */
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.4; /* Matches your disabled state */
+}
+
+.btn-cancel {
+  background-color: #0f172a;
+  color: white;
+  border: 1px solid #334155;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.status-footer {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 24px;
+}
+
+/* ... other styles from previous step ... */
+
+.btn-save:disabled {
+  background-color: #4f46e5;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-save:not(:disabled) {
+  opacity: 1;
+  cursor: pointer;
+}

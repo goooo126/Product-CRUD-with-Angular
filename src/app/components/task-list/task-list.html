@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Product Catalog</h1>
+
+  <p class="subtitle">
+    Today's date: Mar 17, 2026 — {{ filteredProducts().length }} products found
+  </p>
+
+  <div class="filter-container">
+    <label for="cat-select">Category : </label>
+
+    <select id="cat-select" class="category-select" [(ngModel)]="selectedCategory">
+      <option value="all">All</option>
+      <option value="1">Electronics</option>
+      <option value="2">Clothing</option>
+      <option value="3">Books</option>
+    </select>
+  </div>
+
+  <div class="product-list">
+    @for (product of filteredProducts(); track product.id) {
+      <app-product-card
+        [product]="product"
+        (bought)="buyProduct($event)"
+        (delete)="deleteProduct($event)"
+      >
+      </app-product-card>
+    } @empty {
+      <p>No products found in this category.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="card" [class]="product.quantity | stockStatusPipe">
+  <div class="left">
+    <h3>{{ product.name | uppercase }}</h3>
+
+    <p class="meta">
+      {{
+        product.categoryId === 1 ? 'Electronics' : product.categoryId === 2 ? 'Clothing' : 'Books'
+      }}
+      · {{ product.price | currency }} · {{ product.date }}
+      <span *ngIf="product.quantity === 1" class="last">Last item!</span>
+      <span *ngIf="product.quantity === 0" class="out">Out of stock</span>
+    </p>
+  </div>
+
+  <div class="right">
+    <button *ngIf="product.quantity > 0" class="buy" (click)="onBought()">Buy</button>
+    <button *ngIf="product.quantity > 0" class="delete" (click)="onDelete()">Delete</button>
+    <button
+      *ngIf="product.quantity > 0"
+      class="buy"
+      (click)="onUpdate()"
+      [routerLink]="['/products', product.id, 'edit']"
+    >
+      Edit
+    </button>
+    <button
+      *ngIf="product.quantity > 0"
+      class="view"
+      (click)="onViewed()"
+      [routerLink]="['/products', product.id]"
+    >
+      View →
+    </button>
+
+    <span *ngIf="product.quantity === 0" class="sold">Sold Out</span>
+  </div>
+</div>

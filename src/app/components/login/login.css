@@ -1,0 +1,17 @@
+.button-group {
+  display: flex;
+  align-items: center;
+  margin-top: 100px;
+  justify-content: center;
+  display: flex;
+  gap: 12px;
+}
+
+.btn-login {
+  background-color: #4f46e5; /* Purple/Indigo */
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+}

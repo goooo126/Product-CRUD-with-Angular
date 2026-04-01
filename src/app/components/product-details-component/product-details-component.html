@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="nav-row">
+    <button class="btn-back" (click)="goBack()">← Back to Products</button>
+    <span class="badge-category">{{getCaterogy(product!.categoryId)}}</span>
+  </div>
+
+  <h1>{{ product?.name }}</h1>
+
+  <div class="meta-row">
+    <div class="meta-item"><span>💰</span> ${{ product?.price }}</div>
+    <div class="meta-item"><span>📦</span> {{ product?.quantity }} in stock</div>
+    <div class="meta-item"><span>📅</span> Mar 17, 2026</div>
+  </div>
+
+  <p class="description">{{ product?.name }}</p>
+
+  <button class="btn-buy" [disabled]="product?.quantity===0" (click)="onBuy(product?.id)">Buy Now</button>
+</div>

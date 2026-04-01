@@ -1,0 +1,67 @@
+<div class="form-wrapper">
+  <h2 class="form-title">Add New Product</h2>
+  
+  <div class="product-card">
+    <form [formGroup]="updateProductForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-row">
+        <label>Name*</label>
+        <div class="input-container">
+          <input 
+            type="text" 
+            formControlName="name" 
+            placeholder="Product name..." 
+            class="input-field"
+            [class.invalid]="updateProductForm.get('name')?.invalid && updateProductForm.get('name')?.touched">
+          
+          <span class="error-text" *ngIf="updateProductForm.get('name')?.invalid && updateProductForm.get('name')?.touched">
+            Name is required (min 3 characters)
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Price*</label>
+        <div class="input-container">
+          <input type="number" formControlName="price" class="input-field">
+          <span class="error-text" *ngIf="updateProductForm.get('price')?.invalid && updateProductForm.get('name')?.touched">
+            Price is required (min 0 )
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Category*</label>
+        <div class="input-container">
+          <select formControlName="category" class="input-field">
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Books">Books</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Description*</label>
+        <div class="input-container">
+          <input type="text" formControlName="description" class="input-field">
+          <span class="error-text" *ngIf="updateProductForm.get('description')?.invalid && updateProductForm.get('description')?.touched">
+            Description is required (min 3 characters )
+          </span>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-save" [disabled]="updateProductForm.invalid" (click)="onSubmit()">
+          Update Product
+        </button>
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <p class="status-footer" *ngIf="updateProductForm.invalid">
+    Form is invalid — Save button is disabled until all fields pass validation.
+  </p>
+</div>

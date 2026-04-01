@@ -1,0 +1,94 @@
+body {
+  background-color: #111321;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 40px;
+}
+
+.container {
+  padding-top: 100px;
+  max-width: 800px;
+  height: 73.7vh;
+}
+
+/* Navigation Row */
+.nav-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  align-items: center;
+}
+
+.btn-back {
+  background: transparent;
+  border: 1px solid #2d314d;
+  color: #e2e8f0;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.badge-category {
+  background-color: #7c3aed;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Product Title */
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 24px 0;
+}
+
+/* Metadata Row (Price, Stock, Date) */
+.meta-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  color: #64748b; /* Muted text color */
+  font-size: 15px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Description */
+.description {
+  color: #cbd5e1;
+  font-size: 16px;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+}
+
+/* Buy Button */
+.btn-buy {
+  background-color: #7c3aed;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-buy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-buy:hover {
+  background-color: #6d28d9;
+}
+
